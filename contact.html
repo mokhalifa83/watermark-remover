@@ -4,29 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H1FFLNHQDN"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSJX86VMP5"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-        gtag('config', 'G-H1FFLNHQDN');
+        gtag('config', 'G-FSJX86VMP5');
     </script>
-    <title>Contact Us - ClearView.ai</title>
 
+    <title>Contact Us - ClearViewVideo</title>
     <meta name="description"
-        content="Get in touch with the ClearView.ai team. We're here to help with your watermark removal needs.">
+        content="Get in touch with the ClearViewVideo team for technical support, creator feedback, or copyright and policy inquiries.">
     <link rel="canonical" href="https://clearviewvideo.net/contact.html">
     <link rel="icon" type="image/png" href="assets/favicon.png">
 
-    <!-- Fonts -->
+    <!-- Open Graph -->
+    <meta property="og:title" content="Contact Us - ClearViewVideo">
+    <meta property="og:description"
+        content="Reach the ClearViewVideo team for product support, feedback, or compliance questions.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://clearviewvideo.net/contact.html">
+    <meta property="og:image" content="https://clearviewvideo.net/assets/preview.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact Us - ClearViewVideo">
+    <meta name="twitter:description" content="Get in touch with the ClearViewVideo team.">
+    <meta name="twitter:image" content="https://clearviewvideo.net/assets/preview.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -35,16 +47,19 @@
     <div class="background-globules">
         <div class="globule globule-1"></div>
         <div class="globule globule-2"></div>
-        <div class="globule globule-3"></div>
     </div>
 
     <header>
-        <nav class="container">
-            <a href="index.html" class="logo">ClearView<span class="dot">.</span>ai</a>
-            <ul class="nav-links">
-                <li><a href="index.html#how-it-works">How it works</a></li>
-                <li><a href="index.html#features">Features</a></li>
-                <li><a href="index.html#faq">FAQ</a></li>
+        <nav class="container" aria-label="Primary Navigation">
+            <a href="index.html" class="logo">ClearView<span>Video</span></a>
+            <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul id="nav-links" class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="blog.html">Guides &amp; Blog</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
             </ul>
         </nav>
     </header>
@@ -55,16 +70,10 @@
                 <div class="contact-wrapper">
                     <div class="contact-header">
                         <h1>Get in <span class="gradient-text">Touch</span></h1>
-                        <p class="subtitle">Have questions or feedback? We'd love to hear from you. Fill out the form
-                            below and we'll get back to you shortly.</p>
+                        <p class="subtitle">Have questions about exporting your AI-generated clips, technical suggestions, or compliance inquiries? Send us a message and our team will respond promptly.</p>
                     </div>
 
                     <div class="contact-form-container">
-                        <!-- 
-                            NOTE: User should replace 'https://formspree.io/f/mvzalbwz' with their own endpoint 
-                            or keep it if it's correct from the provided screenshot interpretation.
-                            Using the ID from the screenshot for now: mvzalbwz
-                        -->
                         <form action="https://formspree.io/f/mvzalbwz" method="POST" class="contact-form">
                             <div class="form-group">
                                 <label for="name">Name</label>
@@ -73,7 +82,12 @@
 
                             <div class="form-group">
                                 <label for="email">Email</label>
-                                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject">Topic</label>
+                                <input type="text" id="subject" name="subject" placeholder="Support, feedback, or compliance inquiry">
                             </div>
 
                             <div class="form-group">
@@ -97,40 +111,42 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <div class="logo">
-                        <span>ClearView</span><span class="accent">.ai</span>
-                    </div>
-                    <p>Professional Meta AI video watermark removal. Free, fast, and secure.</p>
+                    <a href="index.html" class="logo">ClearView<span>Video</span></a>
+                    <p>Stateless creator post-production utility for exporting clean, original-quality MP4 copies of your own AI-generated videos.</p>
                 </div>
 
                 <div class="footer-links">
                     <div class="footer-column">
-                        <h4>Product</h4>
-                        <a href="index.html#how-it-works">How it Works</a>
+                        <h4>Navigation</h4>
+                        <a href="index.html">Home</a>
+                        <a href="blog.html">Guides &amp; Blog</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="index.html#how-it-works">How It Works</a>
                         <a href="index.html#features">Features</a>
                         <a href="index.html#faq">FAQ</a>
                     </div>
                     <div class="footer-column">
                         <h4>Legal</h4>
-                        <a href="/privacy.html">Privacy Policy</a>
-                        <a href="/terms.html">Terms of Service</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Support</h4>
-                        <a href="contact.html">Contact Us</a>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
                     </div>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 ClearView.ai. All rights reserved.</p>
+                <p>&copy; 2026 ClearViewVideo (clearviewvideo.net). All rights reserved.</p>
                 <p class="footer-disclaimer">
-                    Please respect copyright laws and terms of service when using this tool.
-                    Only process videos you have rights to use.
+                    ClearViewVideo is an independent creator utility and is not affiliated with Meta Platforms, Inc. Only process AI-generated videos you created or hold rights to use.
                 </p>
             </div>
         </div>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 
 </html>

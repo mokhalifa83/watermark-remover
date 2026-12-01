@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050505"/>
+      <stop offset="100%" stop-color="#190406"/>
+    </linearGradient>
+    <pattern id="g5" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg5)"/>
+  <rect width="800" height="450" fill="url(#g5)"/>
+  <!-- Three Edge Nodes -->
+  <rect x="90" y="165" width="150" height="120" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
+  <text x="165" y="218" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Browser Client</text>
+  <text x="165" y="242" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#a3a3a3">TLS 1.3 Request</text>
+
+  <line x1="240" y1="225" x2="320" y2="225" stroke="#e50914" stroke-width="3" stroke-dasharray="6 5"/>
+
+  <rect x="320" y="140" width="160" height="170" rx="20" fill="rgba(229,9,20,0.14)" stroke="#e50914" stroke-width="2"/>
+  <circle cx="400" cy="195" r="24" fill="rgba(229,9,20,0.25)" stroke="#ff4d57" stroke-width="1.5"/>
+  <rect x="392" y="187" width="16" height="16" rx="3" fill="#fff"/>
+  <text x="400" y="248" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Stateless Edge</text>
+  <text x="400" y="272" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#fca5a5">Zero Disk Storage</text>
+
+  <line x1="480" y1="225" x2="560" y2="225" stroke="#e50914" stroke-width="3" stroke-dasharray="6 5"/>
+
+  <rect x="560" y="165" width="150" height="120" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
+  <text x="635" y="218" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Clean Stream</text>
+  <text x="635" y="242" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#a3a3a3">Auto-Purged &le; 2h</text>
+</svg>

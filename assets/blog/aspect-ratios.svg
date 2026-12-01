@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050505"/>
+      <stop offset="100%" stop-color="#180405"/>
+    </linearGradient>
+    <pattern id="g4" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg4)"/>
+  <rect width="800" height="450" fill="url(#g4)"/>
+  <!-- 16:9 Frame -->
+  <rect x="80" y="120" width="270" height="152" rx="14" fill="rgba(20,5,5,0.88)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <text x="215" y="202" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">16 : 9</text>
+  <text x="215" y="302" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#a3a3a3">Presentations &amp; YouTube</text>
+  <!-- 1:1 Frame -->
+  <rect x="385" y="110" width="170" height="170" rx="14" fill="rgba(229,9,20,0.12)" stroke="#e50914" stroke-width="2"/>
+  <text x="470" y="202" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">1 : 1</text>
+  <text x="470" y="308" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#a3a3a3">Social Feeds &amp; Square</text>
+  <!-- 9:16 Frame -->
+  <rect x="595" y="75" width="125" height="222" rx="16" fill="rgba(20,5,5,0.88)" stroke="#ff3b47" stroke-width="2"/>
+  <rect x="607" y="95" width="101" height="155" rx="8" fill="rgba(229,9,20,0.1)" stroke="rgba(255,255,255,0.15)" stroke-dasharray="5 4"/>
+  <text x="657" y="180" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#ffffff">9 : 16</text>
+  <text x="657" y="325" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#a3a3a3">Reels &amp; Shorts</text>
+</svg>

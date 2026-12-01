@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050505"/>
+      <stop offset="100%" stop-color="#190305"/>
+    </linearGradient>
+    <pattern id="g2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg2)"/>
+  <rect width="800" height="450" fill="url(#g2)"/>
+  <circle cx="400" cy="225" r="170" fill="#e50914" opacity="0.12"/>
+  <!-- Shield + Checkmark + Copyright Ring -->
+  <path d="M400 72 L530 120 V222 C530 302 474 358 400 384 C326 358 270 302 270 222 V120 Z" fill="rgba(22,5,5,0.9)" stroke="#e50914" stroke-width="3"/>
+  <path d="M400 96 L508 136 V220 C508 286 461 334 400 356 C339 334 292 286 292 220 V136 Z" fill="rgba(229,9,20,0.09)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <polyline points="354,225 388,258 452,188" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Side Metadata Cards -->
+  <rect x="82" y="135" width="150" height="72" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)"/>
+  <circle cx="110" cy="171" r="14" fill="rgba(229,9,20,0.2)" stroke="#e50914" stroke-width="1.5"/>
+  <text x="110" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">C</text>
+  <rect x="136" y="160" width="74" height="8" rx="4" fill="rgba(255,255,255,0.65)"/>
+  <rect x="136" y="176" width="52" height="7" rx="3.5" fill="rgba(255,255,255,0.3)"/>
+
+  <rect x="568" y="245" width="150" height="72" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)"/>
+  <rect x="590" y="268" width="96" height="8" rx="4" fill="#e50914"/>
+  <rect x="590" y="286" width="76" height="7" rx="3.5" fill="rgba(255,255,255,0.5)"/>
+</svg>

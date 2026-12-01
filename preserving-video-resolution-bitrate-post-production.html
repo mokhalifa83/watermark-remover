@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google AdSense Verification -->
+    <meta name="google-adsense-account" content="ca-pub-4784003907550397">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4784003907550397"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSJX86VMP5"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-FSJX86VMP5');
+    </script>
+
+    <title>Why Re-Encoding Hurts AI Video Quality (And How to Preserve Bitrate) - ClearViewVideo</title>
+    <meta name="description"
+        content="Learn how generation loss, compression artifacts, and color banding degrade AI-generated video—and how direct progressive MP4 exports keep your edits sharp.">
+    <link rel="canonical" href="https://clearviewvideo.net/preserving-video-resolution-bitrate-post-production.html">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Why Re-Encoding Hurts AI Video Quality (And How to Preserve Bitrate)">
+    <meta property="og:description"
+        content="Protect your AI video clips from generation loss with smart bitrate, codec, and progressive MP4 handling.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://clearviewvideo.net/preserving-video-resolution-bitrate-post-production.html">
+    <meta property="og:site_name" content="ClearViewVideo">
+    <meta property="og:image" content="https://clearviewvideo.net/assets/preview.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why Re-Encoding Hurts AI Video Quality (And How to Preserve Bitrate)">
+    <meta name="twitter:description"
+        content="Prevent macroblocking and color banding when moving AI video clips through your post-production pipeline.">
+    <meta name="twitter:image" content="https://clearviewvideo.net/assets/preview.png">
+
+    <!-- Schema.org Article -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Why Re-Encoding Hurts AI Video Quality (And How to Preserve Bitrate)",
+      "description": "A technical deep dive into generation loss, H.264/HEVC bitrate math, and why direct progressive MP4 retrieval preserves AI video detail.",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": {
+        "@type": "Organization",
+        "name": "ClearViewVideo Editorial Team"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ClearViewVideo",
+        "url": "https://clearviewvideo.net"
+      },
+      "mainEntityOfPage": "https://clearviewvideo.net/preserving-video-resolution-bitrate-post-production.html"
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-globules">
+        <div class="globule globule-1"></div>
+        <div class="globule globule-2"></div>
+    </div>
+
+    <header>
+        <nav class="container" aria-label="Primary Navigation">
+            <a href="index.html" class="logo">ClearView<span>Video</span></a>
+            <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul id="nav-links" class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="blog.html" class="active">Guides &amp; Blog</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="article-wrapper">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a> <span>/</span>
+            <a href="blog.html">Guides &amp; Blog</a> <span>/</span>
+            <span>Technical Deep Dive</span>
+        </nav>
+
+        <header class="article-header">
+            <h1>Why Re-Encoding Hurts AI Video Quality (And How to Preserve Bitrate)</h1>
+            <div class="article-meta-bar">
+                <span class="blog-tag">Technical Deep Dive</span>
+                <span><i class="far fa-calendar"></i> December 1, 2026</span>
+                <span><i class="far fa-clock"></i> 6 min read</span>
+                <span><i class="far fa-user"></i> ClearViewVideo Editorial Team</span>
+            </div>
+        </header>
+
+        <div class="article-cover">
+            <img src="assets/blog/bitrate-quality.svg" alt="Chart comparing direct MP4 bitrate against multi-pass re-encoding loss">
+        </div>
+
+        <article class="article-body">
+            <h2>Understanding Generation Loss in AI Video</h2>
+            <p>AI-generated clips already contain intricate high-frequency textures—water ripples, drifting smoke, hair strands, and synthetic lighting gradients. When you capture or convert that clip with a tool that decodes and re-encodes the video stream at a low bitrate, you trigger <strong>generation loss</strong>: each lossy compression pass discards subtle spatial and temporal detail that can never be recovered downstream.</p>
+            <p>By the time your clip passes through an online converter, a messaging app, an NLE export, and finally YouTube or Instagram's server-side transcoder, four separate compression passes may have stacked on top of one another—leaving dark scenes muddy with macroblocking and skies scarred by 8-bit color banding.</p>
+
+            <h2>Direct Progressive MP4 vs. Server-Side Transcoding</h2>
+            <p>Web video platforms typically store an already-encoded progressive MP4 stream alongside adaptive streaming manifests. When a post-production utility locates and streams that original progressive MP4 file directly—as <a href="index.html">ClearViewVideo</a> does—zero transcoding happens in transit. Every macroblock, motion vector, and color sample arrives on your computer bit-for-bit identical to the source stream.</p>
+
+            <div class="article-table-wrap">
+                <table class="article-table">
+                    <thead>
+                        <tr>
+                            <th>Acquisition Method</th>
+                            <th>Extra Compression Passes</th>
+                            <th>Color &amp; Motion Fidelity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Direct Progressive MP4 Export</td>
+                            <td>0 (Pass-through)</td>
+                            <td>Identical to original source stream</td>
+                        </tr>
+                        <tr>
+                            <td>Cloud Inpainting / Re-Encoder</td>
+                            <td>1–2 extra passes</td>
+                            <td>Risk of softened edges and altered bitrate</td>
+                        </tr>
+                        <tr>
+                            <td>Browser Screen Recording</td>
+                            <td>1 real-time pass + display scaling</td>
+                            <td>Frame drops, gamma shifts, UI artifacts</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Recommended NLE Export Targets for Clean Masters</h2>
+            <p>Once your clean MP4 sources are inside Premiere Pro, DaVinci Resolve, or Final Cut Pro, match your export bitrate to the target resolution so your own render does not bottleneck quality before social platforms apply their own compression:</p>
+            <ul>
+                <li><strong>1080p (24–30 fps) Web Master:</strong> H.264 High Profile, VBR 2-Pass, target 15–20 Mbps (max 25 Mbps), AAC audio at 320 kbps / 48 kHz.</li>
+                <li><strong>1080p Vertical (9:16 Reels/Shorts):</strong> 1080 &times; 1920, H.264 or HEVC, 15–18 Mbps constant quality or 2-pass VBR.</li>
+                <li><strong>4K Upscaled Delivery:</strong> 3840 &times; 2160, HEVC (H.265) or H.264 at 35–45 Mbps so YouTube unlocks its higher-bitrate VP9/AV1 playback tier.</li>
+                <li><strong>Archival / Multi-Stage Mezzanine:</strong> Apple ProRes 422 LT or DNxHR SQ if you plan to hand graded sequences to a sound mixer or motion designer.</li>
+            </ul>
+
+            <div class="article-callout">
+                <strong>Pro Tip: Color Space Consistency</strong>
+                Ensure your timeline stays in <strong>Rec.709 Gamma 2.4</strong> (or Gamma 2.2 for web-only workflows) to prevent washed-out contrast shifts when uploading MP4 exports to Chrome and Safari.
+            </div>
+
+            <h2>Why Bitrate Allocation Matters Most in Dark Scenes</h2>
+            <p>Moody, cinematic AI prompts with neon highlights and deep shadows are especially vulnerable to under-allocated bitrates. Encoders naturally spend fewer bits in dark regions, which causes swirling compression blocks across shadows. Keeping your source stream untouched until final master export—and bumping your final render bitrate above 15 Mbps for 1080p—gives your dark-theme visuals crisp gradients that survive social compression cleanly.</p>
+
+            <div class="author-box">
+                <div class="author-avatar">CV</div>
+                <div>
+                    <h4>ClearViewVideo Editorial Team</h4>
+                    <p>Focused on practical encoding hygiene, lossless source handling, and clean browser-based creator tooling.</p>
+                </div>
+            </div>
+        </article>
+
+        <section class="related-section">
+            <h2>Continue Reading</h2>
+            <div class="related-grid">
+                <a href="clean-meta-ai-video-export-workflow.html" class="related-card">
+                    <span>Workflow Guide</span>
+                    <h3>How to Prepare &amp; Export Clean Meta AI Clips for Post-Production</h3>
+                </a>
+                <a href="ai-video-color-grading-compositing-tips.html" class="related-card">
+                    <span>Post-Production</span>
+                    <h3>Color Grading, Upscaling &amp; Sound Design for Short-Form AI Video Clips</h3>
+                </a>
+                <a href="stateless-edge-processing-video-privacy.html" class="related-card">
+                    <span>Architecture &amp; Privacy</span>
+                    <h3>Inside Stateless Edge Processing: How Privacy-First Video Tools Work</h3>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">ClearView<span>Video</span></a>
+                    <p>Stateless creator post-production utility for exporting clean, original-quality MP4 copies of your own AI-generated videos.</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navigation</h4>
+                        <a href="index.html">Home</a>
+                        <a href="blog.html">Guides &amp; Blog</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="index.html#how-it-works">How It Works</a>
+                        <a href="index.html#features">Features</a>
+                        <a href="index.html#faq">FAQ</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ClearViewVideo (clearviewvideo.net). All rights reserved.</p>
+                <p class="footer-disclaimer">
+                    ClearViewVideo is an independent creator utility and is not affiliated with Meta Platforms, Inc. Only process AI-generated videos you created or hold rights to use.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
