@@ -56,6 +56,49 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Contact form Formspree AJAX handler (contact.html)
+    const contactForm = document.getElementById('contact-form');
+    const contactStatus = document.getElementById('contact-status');
+    const contactSubmitBtn = document.getElementById('contact-submit-btn');
+    if (contactForm && contactStatus && contactSubmitBtn) {
+        const submitBtnText = contactSubmitBtn.querySelector('.btn-text');
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            contactStatus.className = 'form-status hidden';
+            contactStatus.textContent = '';
+            contactSubmitBtn.disabled = true;
+            if (submitBtnText) submitBtnText.textContent = 'Sending...';
+
+            try {
+                const formData = new FormData(contactForm);
+                const response = await fetch(contactForm.action, {
+                    method: contactForm.method || 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    contactForm.reset();
+                    contactStatus.textContent = 'Thank you! Your message has been sent and we will get back to you shortly.';
+                    contactStatus.className = 'form-status success';
+                } else {
+                    const data = await response.json().catch(() => ({}));
+                    const msg = data.errors && data.errors.length
+                        ? data.errors.map(err => err.message).join(', ')
+                        : 'Oops! There was a problem submitting your message. Please try again.';
+                    contactStatus.textContent = msg;
+                    contactStatus.className = 'form-status error';
+                }
+            } catch (err) {
+                contactStatus.textContent = 'Network error while sending your message. Please check your connection and try again.';
+                contactStatus.className = 'form-status error';
+            } finally {
+                contactSubmitBtn.disabled = false;
+                if (submitBtnText) submitBtnText.textContent = 'Send Message';
+            }
+        });
+    }
+
     // Video extraction tool (index.html)
     const urlInput = document.getElementById('url-input');
     const removeBtn = document.getElementById('remove-btn');

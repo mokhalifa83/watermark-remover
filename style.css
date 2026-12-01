@@ -1304,6 +1304,27 @@ input::placeholder {
     width: 100%;
 }
 
+.form-status {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    border: 1px solid transparent;
+}
+
+.form-status.success {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.4);
+    color: #bbf7d0;
+}
+
+.form-status.error {
+    background: rgba(229, 9, 20, 0.14);
+    border-color: rgba(229, 9, 20, 0.45);
+    color: #fecaca;
+}
+
 /* Legal Pages Styling */
 .legal-page main {
     padding-top: 2.5rem;

@@ -27,5 +27,5 @@
 
   <rect x="560" y="165" width="150" height="120" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
   <text x="635" y="218" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Clean Stream</text>
-  <text x="635" y="242" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#a3a3a3">Auto-Purged &le; 2h</text>
+  <text x="635" y="242" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#a3a3a3">Auto-Purged &#x2264; 2h</text>
 </svg>

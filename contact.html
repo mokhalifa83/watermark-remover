@@ -74,7 +74,8 @@
                     </div>
 
                     <div class="contact-form-container">
-                        <form action="https://formspree.io/f/mvzalbwz" method="POST" class="contact-form">
+                        <div id="contact-status" class="form-status hidden" role="status" aria-live="polite"></div>
+                        <form id="contact-form" action="https://formspree.io/f/mbgonlbe" method="POST" class="contact-form">
                             <div class="form-group">
                                 <label for="name">Name</label>
                                 <input type="text" id="name" name="name" placeholder="Your name" required>
@@ -96,7 +97,7 @@
                                     required></textarea>
                             </div>
 
-                            <button type="submit" class="primary-btn submit-btn">
+                            <button type="submit" id="contact-submit-btn" class="primary-btn submit-btn">
                                 <span class="btn-text">Send Message</span>
                                 <i class="fas fa-paper-plane"></i>
                             </button>
